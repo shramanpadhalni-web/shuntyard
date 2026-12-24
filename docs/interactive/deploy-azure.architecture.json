@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Shuntyard on Azure",
+    "output": "docs/interactive/deploy-azure.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "hosts",
+      "type": "frontend",
+      "label": "Your users",
+      "sublabel": "app or browser",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "cloud",
+      "label": "Internal ingress",
+      "sublabel": "TLS, live events",
+      "pos": [
+        330,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API",
+      "sublabel": "2 to 10 replicas",
+      "pos": [
+        620,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "two zones",
+      "pos": [
+        910,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "secrets",
+      "type": "security",
+      "label": "Key Vault",
+      "sublabel": "read per identity",
+      "pos": [
+        330,
+        380
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Workers",
+      "sublabel": "2 to 50 replicas",
+      "pos": [
+        620,
+        380
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "models",
+      "type": "external",
+      "label": "Model provider",
+      "sublabel": "here or outside",
+      "pos": [
+        1200,
+        380
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Azure subscription, one region",
+      "wraps": [
+        "entry",
+        "api",
+        "worker",
+        "db",
+        "secrets"
+      ],
+      "pad": 40
+    },
+    {
+      "kind": "security-group",
+      "label": "Private environment",
+      "wraps": [
+        "entry",
+        "api",
+        "worker",
+        "db"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "from": "hosts",
+      "to": "entry",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "from": "entry",
+      "to": "api",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "queue, events",
+      "variant": "emphasis"
+    },
+    {
+      "from": "worker",
+      "to": "db",
+      "label": "claim, save",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "from": "secrets",
+      "to": "worker",
+      "label": "model key",
+      "variant": "security"
+    },
+    {
+      "from": "worker",
+      "to": "models",
+      "label": "model calls",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Around it",
+      "items": [
+        "Container Registry holds the image",
+        "Log Analytics gets the logs",
+        "A managed identity for each part"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Scaling",
+      "items": [
+        "Counts the work with one database query",
+        "Agents mostly wait for models",
+        "A leaving worker finishes its work"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Status",
+      "items": [
+        "Checked with terraform validate and test",
+        "Not deployed to a live account yet",
+        "Only workers can read the model key"
+      ]
+    }
+  ]
+}

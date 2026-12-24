@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One question, call by call",
+    "output": "docs/interactive/call-flow.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      620
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "frontend",
+      "label": "Ana",
+      "sublabel": "plant north"
+    },
+    {
+      "id": "work",
+      "type": "backend",
+      "label": "Worker",
+      "sublabel": "any free one"
+    },
+    {
+      "id": "small",
+      "type": "external",
+      "label": "Small model",
+      "sublabel": "asks for tools"
+    },
+    {
+      "id": "tools",
+      "type": "external",
+      "label": "Tools",
+      "sublabel": "run by the worker"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "queue, ledger"
+    }
+  ],
+  "segments": [
+    {
+      "from": 184,
+      "to": 234,
+      "label": "Route"
+    },
+    {
+      "from": 240,
+      "to": 374,
+      "label": "Two at once"
+    },
+    {
+      "from": 380,
+      "to": 458,
+      "label": "Then parts"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "db",
+      "y": 170,
+      "label": "1 E-41: meaning, part, free times?",
+      "variant": "emphasis"
+    },
+    {
+      "from": "db",
+      "to": "work",
+      "y": 198,
+      "label": "2 claimed",
+      "variant": "return"
+    },
+    {
+      "from": "work",
+      "to": "small",
+      "y": 226,
+      "label": "3 plan: two, then parts",
+      "variant": "emphasis"
+    },
+    {
+      "from": "work",
+      "to": "small",
+      "y": 254,
+      "label": "4 manuals: E-41?",
+      "variant": "emphasis"
+    },
+    {
+      "from": "work",
+      "to": "tools",
+      "y": 282,
+      "label": "search_manual: E-41, P-204",
+      "variant": "default"
+    },
+    {
+      "from": "tools",
+      "to": "work",
+      "y": 310,
+      "label": "replace seal kit SK-88",
+      "variant": "return"
+    },
+    {
+      "from": "work",
+      "to": "tools",
+      "y": 338,
+      "label": "4 planner: free_slots",
+      "variant": "default"
+    },
+    {
+      "from": "tools",
+      "to": "work",
+      "y": 366,
+      "label": "08:00, 10:00, 13:00, 15:00",
+      "variant": "return"
+    },
+    {
+      "from": "work",
+      "to": "small",
+      "y": 394,
+      "label": "5 parts: SK-88?",
+      "variant": "emphasis"
+    },
+    {
+      "from": "work",
+      "to": "tools",
+      "y": 422,
+      "label": "find_part: SK-88",
+      "variant": "default"
+    },
+    {
+      "from": "tools",
+      "to": "work",
+      "y": 450,
+      "label": "3 in stock",
+      "variant": "return"
+    },
+    {
+      "from": "work",
+      "to": "db",
+      "y": 478,
+      "label": "6 answer, 7 calls, 4,249 tokens",
+      "variant": "emphasis"
+    },
+    {
+      "from": "db",
+      "to": "user",
+      "y": 506,
+      "label": "7 one answer",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "work",
+      "from": 193,
+      "to": 483,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Two start together",
+      "items": [
+        "Manuals and planner need nothing",
+        "Parts needs the part number first",
+        "The plan says who waits for whom"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Counted",
+      "items": [
+        "7 calls to the small model",
+        "3,264 of 3,815 input tokens reused",
+        "The cost is in the ledger"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Checked",
+      "items": [
+        "The model only asks for a tool",
+        "The worker checks rights and runs it",
+        "The plant comes from the login"
+      ]
+    }
+  ]
+}

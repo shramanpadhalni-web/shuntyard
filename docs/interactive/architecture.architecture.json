@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Shuntyard: how the parts fit",
+    "output": "docs/interactive/architecture.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "frontend",
+      "label": "Your app",
+      "sublabel": "signed-in user",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "boss",
+      "type": "frontend",
+      "label": "Supervisor",
+      "sublabel": "approves changes",
+      "pos": [
+        40,
+        270
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "model",
+      "type": "external",
+      "label": "Model providers",
+      "sublabel": "small and large",
+      "pos": [
+        40,
+        500
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "external",
+      "label": "Your tools",
+      "sublabel": "databases, APIs",
+      "pos": [
+        40,
+        660
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "door",
+      "type": "security",
+      "label": "Sign-in, limits",
+      "sublabel": "plant and role",
+      "pos": [
+        330,
+        80
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "live",
+      "type": "backend",
+      "label": "Live events",
+      "sublabel": "what runs, cost",
+      "pos": [
+        560,
+        80
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Agent gate",
+      "sublabel": "checks new files",
+      "pos": [
+        1020,
+        80
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "database",
+      "label": "Queue",
+      "sublabel": "fair per tenant",
+      "pos": [
+        330,
+        270
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "database",
+      "label": "Steps",
+      "sublabel": "saved as done",
+      "pos": [
+        560,
+        270
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "database",
+      "label": "Ledger",
+      "sublabel": "calls and budgets",
+      "pos": [
+        790,
+        270
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "agents",
+      "type": "database",
+      "label": "Agents",
+      "sublabel": "files, versions",
+      "pos": [
+        1020,
+        270
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "route",
+      "type": "backend",
+      "label": "1 Route",
+      "sublabel": "rules, then model",
+      "pos": [
+        330,
+        500
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "backend",
+      "label": "2 Plan",
+      "sublabel": "what runs together",
+      "pos": [
+        560,
+        500
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "run",
+      "type": "backend",
+      "label": "3 Agents",
+      "sublabel": "side by side",
+      "pos": [
+        790,
+        500
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "label": "Budget guard",
+      "sublabel": "sets money aside",
+      "pos": [
+        330,
+        660
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "rights",
+      "type": "security",
+      "label": "Tool guard",
+      "sublabel": "rights, approvals",
+      "pos": [
+        790,
+        660
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "API (any number of copies)",
+      "wraps": [
+        "door",
+        "live",
+        "gate"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "region",
+      "label": "PostgreSQL",
+      "wraps": [
+        "queue",
+        "steps",
+        "ledger",
+        "agents"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "region",
+      "label": "Workers (as many as needed)",
+      "wraps": [
+        "route",
+        "plan",
+        "run",
+        "guard",
+        "rights"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "door",
+      "label": "question",
+      "variant": "emphasis"
+    },
+    {
+      "from": "door",
+      "to": "queue",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "emphasis"
+    },
+    {
+      "from": "steps",
+      "to": "live",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "from": "gate",
+      "to": "agents",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "security"
+    },
+    {
+      "from": "boss",
+      "to": "queue",
+      "label": "decision"
+    },
+    {
+      "from": "queue",
+      "to": "route",
+      "label": "claim",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "emphasis"
+    },
+    {
+      "from": "route",
+      "to": "plan",
+      "variant": "emphasis"
+    },
+    {
+      "from": "plan",
+      "to": "run",
+      "variant": "emphasis"
+    },
+    {
+      "from": "run",
+      "to": "steps",
+      "label": "save",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "from": "route",
+      "to": "guard",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "guard",
+      "to": "model",
+      "label": "model calls",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "from": "run",
+      "to": "rights",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "security"
+    },
+    {
+      "from": "rights",
+      "to": "tools",
+      "label": "tool calls",
+      "fromSide": "bottom",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Nothing to lose",
+      "items": [
+        "The API and workers keep no state",
+        "A step is saved the moment it ends",
+        "Another worker goes on after a crash"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Every token counted",
+      "items": [
+        "Money is set aside before a call",
+        "Routing and retries are counted too",
+        "Limits per request, user and tenant"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Rights are code",
+      "items": [
+        "The model never says who is asking",
+        "Changes wait for a supervisor",
+        "A repeated step books only once"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "How a new agent gets in",
+    "output": "docs/interactive/new-agent.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "Getting in"
+    },
+    {
+      "id": "terminal",
+      "label": "Not in use"
+    }
+  ],
+  "states": [
+    {
+      "id": "check",
+      "type": "start",
+      "label": "Checks",
+      "sublabel": "no model",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "trial",
+      "type": "waiting",
+      "label": "Trial",
+      "sublabel": "its own tests",
+      "lane": "main",
+      "col": 2,
+      "step": "02"
+    },
+    {
+      "id": "live",
+      "type": "success",
+      "label": "Live",
+      "sublabel": "real questions",
+      "lane": "main",
+      "col": 4,
+      "step": "03"
+    },
+    {
+      "id": "no",
+      "type": "failure",
+      "label": "Refused",
+      "sublabel": "with the reason",
+      "lane": "terminal",
+      "col": 2
+    }
+  ],
+  "transitions": [
+    {
+      "from": "check",
+      "to": "trial",
+      "label": "keeps its own",
+      "variant": "emphasis"
+    },
+    {
+      "from": "trial",
+      "to": "live",
+      "label": "all right",
+      "variant": "emphasis"
+    },
+    {
+      "from": "trial",
+      "to": "no",
+      "label": "one wrong",
+      "variant": "security"
+    },
+    {
+      "from": "check",
+      "to": "no",
+      "label": "takes others' questions",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "from": "live",
+      "to": "check",
+      "label": "a new version",
+      "variant": "dashed",
+      "route": "top-channel",
+      "fromSide": "top",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Checked first",
+      "items": [
+        "The tools and model exist",
+        "At least 5 examples and 3 tests",
+        "No question is taken from others"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Tried next",
+      "items": [
+        "It answers its own tests",
+        "Changes are only pretended",
+        "All answers must be right"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "While it is judged",
+      "items": [
+        "The other agents keep working",
+        "Running requests keep their version",
+        "Nobody restarts anything"
+      ]
+    }
+  ]
+}
