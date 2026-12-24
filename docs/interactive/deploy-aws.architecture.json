@@ -13,7 +13,7 @@
       "id": "hosts",
       "type": "frontend",
       "label": "Your users",
-      "sublabel": "app or browser",
+      "sublabel": "company login",
       "pos": [
         40,
         100
@@ -24,10 +24,24 @@
       ]
     },
     {
+      "id": "others",
+      "type": "external",
+      "label": "Other systems",
+      "sublabel": "signed calls",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
       "id": "entry",
       "type": "cloud",
       "label": "Internal ALB",
-      "sublabel": "TLS, live events",
+      "sublabel": "443 and 8443",
       "pos": [
         330,
         100
@@ -52,6 +66,20 @@
       ]
     },
     {
+      "id": "gateway",
+      "type": "security",
+      "label": "Gateway",
+      "sublabel": "Fargate, 2 tasks",
+      "pos": [
+        620,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
       "id": "db",
       "type": "database",
       "label": "RDS PostgreSQL",
@@ -69,10 +97,10 @@
       "id": "secrets",
       "type": "security",
       "label": "Secrets Manager",
-      "sublabel": "read per role",
+      "sublabel": "read per part",
       "pos": [
         330,
-        380
+        480
       ],
       "size": [
         150,
@@ -86,7 +114,7 @@
       "sublabel": "Fargate, 2 to 50",
       "pos": [
         620,
-        380
+        480
       ],
       "size": [
         150,
@@ -95,12 +123,26 @@
     },
     {
       "id": "models",
-      "type": "external",
-      "label": "Model provider",
-      "sublabel": "here or outside",
+      "type": "cloud",
+      "label": "Amazon Bedrock",
+      "sublabel": "region profile",
       "pos": [
         1200,
-        380
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "runs",
+      "type": "external",
+      "label": "Regions",
+      "sublabel": "of one area",
+      "pos": [
+        1490,
+        480
       ],
       "size": [
         150,
@@ -111,13 +153,15 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "AWS account, one region",
+      "label": "AWS account",
       "wraps": [
         "entry",
         "api",
+        "gateway",
         "worker",
         "db",
-        "secrets"
+        "secrets",
+        "models"
       ],
       "pad": 40
     },
@@ -127,6 +171,7 @@
       "wraps": [
         "entry",
         "api",
+        "gateway",
         "worker",
         "db"
       ],
@@ -141,9 +186,22 @@
       "variant": "emphasis"
     },
     {
+      "from": "others",
+      "to": "gateway",
+      "label": "signed",
+      "variant": "security"
+    },
+    {
       "from": "entry",
       "to": "api",
       "variant": "emphasis"
+    },
+    {
+      "from": "gateway",
+      "to": "api",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "variant": "security"
     },
     {
       "from": "api",
@@ -155,39 +213,44 @@
       "from": "worker",
       "to": "db",
       "label": "claim, save",
-      "fromSide": "top",
+      "fromSide": "right",
       "toSide": "bottom"
     },
     {
       "from": "secrets",
       "to": "worker",
-      "label": "model key",
+      "label": "config",
       "variant": "security"
     },
     {
       "from": "worker",
       "to": "models",
-      "label": "model calls",
+      "label": "own role, no key",
+      "variant": "emphasis"
+    },
+    {
+      "from": "models",
+      "to": "runs",
       "variant": "emphasis"
     }
   ],
   "cards": [
     {
       "dot": "cyan",
-      "title": "Around it",
+      "title": "Rights",
       "items": [
-        "ECR holds the image, pinned by digest",
-        "CloudWatch gets logs and the load",
-        "A separate IAM role for each part"
+        "Only workers may call Bedrock",
+        "Only named models, by their profile",
+        "A global profile needs a second yes"
       ]
     },
     {
       "dot": "emerald",
-      "title": "Scaling",
+      "title": "By itself",
       "items": [
-        "Follows requests per worker, not CPU",
-        "Agents mostly wait for models",
-        "A leaving worker finishes its work"
+        "Workers follow the load, not CPU",
+        "A bad version is rolled back",
+        "Four alarms say what is wrong"
       ]
     },
     {
@@ -196,7 +259,7 @@
       "items": [
         "Checked with terraform validate and test",
         "Not deployed to a live account yet",
-        "Only workers can read the model key"
+        "The same digest as in your pipeline"
       ]
     }
   ]

@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How the fixed part of a prompt saves money",
+    "output": "docs/interactive/prompts.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "q",
+      "type": "frontend",
+      "label": "Question",
+      "sublabel": "in plain words",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "free",
+      "type": "backend",
+      "label": "Need a model?",
+      "sublabel": "rules, saved",
+      "pos": [
+        330,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "done",
+      "type": "external",
+      "label": "Free answer",
+      "sublabel": "no tokens",
+      "pos": [
+        330,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "1 Tools",
+      "sublabel": "same order",
+      "pos": [
+        620,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "backend",
+      "label": "2 Rules",
+      "sublabel": "from the file",
+      "pos": [
+        620,
+        220
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "mark",
+      "type": "security",
+      "label": "The mark",
+      "sublabel": "keep this ready",
+      "pos": [
+        620,
+        340
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "facts",
+      "type": "frontend",
+      "label": "3 Date, facts",
+      "sublabel": "always new",
+      "pos": [
+        620,
+        460
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "frontend",
+      "label": "4 Question",
+      "sublabel": "last",
+      "pos": [
+        620,
+        580
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "choose",
+      "type": "cloud",
+      "label": "Bedrock, Claude",
+      "sublabel": "5 min, 1 h, none",
+      "pos": [
+        1010,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "auto",
+      "type": "cloud",
+      "label": "OpenAI, Azure",
+      "sublabel": "automatic",
+      "pos": [
+        1010,
+        260
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "gem",
+      "type": "cloud",
+      "label": "Gemini, Vertex",
+      "sublabel": "automatic",
+      "pos": [
+        1010,
+        420
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "own",
+      "type": "cloud",
+      "label": "Your server",
+      "sublabel": "reuses the start",
+      "pos": [
+        1010,
+        580
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "database",
+      "label": "Ledger",
+      "sublabel": "last hour",
+      "pos": [
+        1300,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "The prompt, in this order",
+      "wraps": [
+        "tools",
+        "rules",
+        "mark",
+        "facts",
+        "ask"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "region",
+      "label": "Providers",
+      "wraps": [
+        "choose",
+        "auto",
+        "gem",
+        "own"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "from": "q",
+      "to": "free",
+      "variant": "emphasis"
+    },
+    {
+      "from": "free",
+      "to": "done",
+      "label": "no",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "free",
+      "to": "tools",
+      "label": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "from": "tools",
+      "to": "rules",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "rules",
+      "to": "mark",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "mark",
+      "to": "facts",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "facts",
+      "to": "ask",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "ask",
+      "to": "choose",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ask",
+      "to": "auto",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ask",
+      "to": "gem",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ask",
+      "to": "own",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ledger",
+      "to": "choose",
+      "label": "cheapest",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Fixed first",
+      "items": [
+        "Tools and rules never change",
+        "The date comes after the mark",
+        "So the start is always the same"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Counted, not guessed",
+      "items": [
+        "The ledger knows calls per hour",
+        "It picks the cheapest way",
+        "Looked at again every 5 minutes"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "No tricks",
+      "items": [
+        "No calls just to keep it warm",
+        "They never came out cheaper",
+        "Too short a start is not marked"
+      ]
+    }
+  ]
+}

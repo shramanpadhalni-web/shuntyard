@@ -4,9 +4,9 @@
 
 [![A question, a follow-up and a chart, without a model](docs/media/demo.gif)](docs/media/demo.mp4)
 
-**[Watch the walkthrough, 6 minutes with chapters](docs/media/demo.mp4)** · [Try the demo](#try-it) · [From a question to a number](docs/figures.md) · [Architecture](docs/architecture.md) · [Watching it](docs/observability.md) · [Releases](docs/releases.md) · [Security](docs/security.md) · [How it was measured](docs/evaluation.md) · [One question, call by call](docs/worked-example.md) · [AWS, Azure and Google Cloud](docs/cloud.md)
+**[Watch the walkthrough, 6 minutes with chapters](docs/media/demo.mp4)** · [Try the demo](#try-it) · [From a question to a number](docs/figures.md) · [Architecture](docs/architecture.md) · [Watching it](docs/observability.md) · [Releases](docs/releases.md) · [Security](docs/security.md) · [How it was measured](docs/evaluation.md) · [One question, call by call](docs/worked-example.md) · [Models, prompts and regions](docs/models.md) · [The mesh, Agent Squad and n8n](docs/mesh.md) · [AWS, Azure and Google Cloud](docs/cloud.md)
 
-**On this page:** [The problem](#the-problem) · [What it does](#what-shuntyard-does) · [Example](#a-short-talk) · [How a number is made](#how-a-number-is-made) · [Two agents](#one-question-two-agents) · [Adding an agent](#adding-an-agent) · [Who may see what](#who-may-see-what) · [Saving tokens](#saving-tokens) · [Scaling](#scaling) · [Watching it](#watching-it) · [When a new version is worse](#when-a-new-version-is-worse) · [Under attack](#under-attack) · [Results](#results) · [Try it](#try-it) · [Questions](#questions) · [Status](#status)
+**On this page:** [The problem](#the-problem) · [What it does](#what-shuntyard-does) · [Example](#a-short-talk) · [How a number is made](#how-a-number-is-made) · [Two agents](#one-question-two-agents) · [Adding an agent](#adding-an-agent) · [Who may see what](#who-may-see-what) · [Models](#any-model) · [Saving tokens](#saving-tokens) · [The mesh](#the-mesh) · [Agent Squad or n8n?](#agent-squad-n8n-or-this) · [Scaling](#scaling) · [Watching it](#watching-it) · [When a new version is worse](#when-a-new-version-is-worse) · [Under attack](#under-attack) · [Results](#results) · [Try it](#try-it) · [In your cloud](#in-your-cloud) · [Questions](#questions) · [Status](#status)
 
 ## The problem
 
@@ -28,6 +28,7 @@ In a railway yard, a shunter puts every wagon on the right track. Shuntyard does
 | Rights | in the prompt, or a filter added later | in every part of the SQL, taken from the sign-in |
 | Add an agent | edit the router, restart, hope | send one file. It is tested, then goes live |
 | Cost | read it on the bill | every model call is in a ledger, and money is set aside before the call |
+| The model provider | built in | one line in the config: OpenAI, Azure OpenAI, Gemini, Vertex AI, Claude, Bedrock or your own server |
 | A server dies | start again | another worker continues from the last saved step |
 | A new version is worse | users tell you | it gets 10% of the conversations, and goes back by itself |
 | Something is slow or wrong | read logs | open the timeline of that one answer |
@@ -104,7 +105,25 @@ First it is compared with every other agent. If it would take their questions, i
 - **Changes wait for a person.** A renewal call list stops until a manager approves it. It is made once, even if a worker dies while making it.
 - **Two doors.** People sign in with the company login (OIDC). Other systems go through the gateway: each request is signed, including its body, and works only once.
 
+## Any model
+
+An agent says `small` or `large`. The config says what that is: **OpenAI, Azure OpenAI, Gemini, Vertex AI, Claude, Amazon Bedrock,** or your own server. If one is down or full, another takes over.
+
+- **Without a stored key** on Bedrock, Azure OpenAI and Vertex AI: the machine signs in as itself.
+- **Data stays where it must.** A customer can have an area, such as the EU. A model outside it is never called for them, not even as a fallback.
+- **Bedrock across regions (CRIS).** If a region is full, the next one gets the call at once. The recipe writes the exact rights, and a global profile needs a second yes.
+
+![One model call on Amazon Bedrock, across regions](docs/diagrams/cris.svg)
+
+Interactive version: [docs/interactive/cris.html](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/cris.html)
+
+Each provider is tested against a stand-in, not yet a live account. [Providers and regions in detail](docs/models.md)
+
 ## Saving tokens
+
+![How the fixed part of a prompt saves money](docs/diagrams/prompts.svg)
+
+Interactive version: [docs/interactive/prompts.html](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/prompts.html)
 
 1. **The best call is no call.** In the test below, 146 of 272 questions needed no model at all.
 2. **Agents get only the history they need.** A question that makes sense alone gets none.
@@ -119,7 +138,29 @@ First it is compared with every other agent. If it would take their questions, i
 | 60 | store it for 1 hour | 10%, against 11% for 5 minutes |
 | 85 or more | store it for 5 minutes | 10% |
 
-This is calculated for questions that arrive at random, with these prices against normal input: reading 0.1, storing for 5 minutes 1.25, storing for 1 hour 2. Extra calls that only keep the store warm never came out cheaper, so there are none. Amazon Bedrock is supported, but I have only tested that part against a stand-in, not a live account.
+This is calculated for questions that arrive at random, with these prices against normal input: reading 0.1, storing for 5 minutes 1.25, storing for 1 hour 2. Extra calls that only keep the store warm never came out cheaper, so there are none. OpenAI, Azure and Gemini store by themselves, so there it is enough that the beginning never changes. [More](docs/models.md#how-static-prompts-save-money)
+
+## The mesh
+
+![Shuntyard in an agentic mesh](docs/diagrams/mesh.svg)
+
+Interactive version: [docs/interactive/mesh.html](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/mesh.html)
+
+Agents and tools can live anywhere. Shuntyard uses them, and lets itself be used, over two open protocols: **MCP** for tools and **A2A** for agents. Whichever way a question comes in, it meets the same sign-in, rights and budgets. Whatever goes out is checked, paid for and traced in the same place.
+
+- A tool on another server waits for a person, until you say that it only reads.
+- An agent elsewhere gets the question, never the name of who asked.
+- I checked it with the official SDKs of both protocols.
+
+## Agent Squad, n8n or this?
+
+| | Good at |
+|---|---|
+| [n8n](https://n8n.io) | connecting apps, with steps you draw. Hundreds of things Shuntyard can't do |
+| [Agent Squad](https://github.com/2FastLabs/agent-squad), started at AWS Labs | building agents in code, and picking the right one |
+| Shuntyard | answers about company data for many people: right, allowed, within a budget, and safe to change |
+
+**They fit together.** Shuntyard uses Agent Squad as a library: one of its agents, or a whole team, can be a step in a plan. The example team writes customer letters, and each of its model calls has its own line in the ledger. n8n can ask Shuntyard over MCP or the API when a flow needs a number that has to be right. [The full comparison, with what each does better](docs/mesh.md#shuntyard-n8n-or-agent-squad)
 
 ## Scaling
 
@@ -207,16 +248,18 @@ There is no model inside the demo. Questions that the word reader understands wo
 
 ## In your cloud
 
+![Shuntyard on AWS](docs/diagrams/deploy-aws.svg)
+
+Interactive version: [docs/interactive/deploy-aws.html](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/deploy-aws.html) · [the same on Google Cloud](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/deploy-gcp.html)
+
 | | AWS | Azure | Google Cloud |
 |---|---|---|---|
-| API and workers | ECS Fargate | Container Apps | Cloud Run |
+| API, gateway, workers | ECS Fargate | Container Apps, no gateway yet | Cloud Run |
 | State | RDS for PostgreSQL | Azure Database for PostgreSQL | Cloud SQL |
-| Keys | Secrets Manager | Key Vault | Secret Manager |
-| More workers when | work piles up | work piles up | you set the number |
+| Models without a key | Bedrock | Azure OpenAI | Vertex AI |
+| More workers | when work piles up | when work piles up | when work piles up, once a minute |
 
-There is a Terraform recipe for each. They pass `terraform validate` and their own tests. **They have not been deployed to a live account yet.** [Diagrams and details](docs/cloud.md)
-
-The recipes start the API and the workers. The gateway is not in them yet.
+There is a Terraform recipe for each, and one command takes an approved release there: check the signatures, copy the image, show the plan, apply it, ask a question, go back if there is no answer. The recipes pass `terraform validate` and their own tests. **They have not been deployed to a live account yet.** [How each one works](docs/cloud.md)
 
 ## Questions
 
@@ -226,22 +269,25 @@ The recipes start the API and the workers. The gateway is not in them yet.
 
 **How do I describe my own data?** In one YAML file: tables, how they are joined, measures, the words people use for them, and who may see which rows.
 
-**Does it replace Agent Squad?** No. [Agent Squad](https://github.com/2FastLabs/agent-squad), the open-source framework that started at AWS Labs, gives you agents and a way to route between them. One of its agents can be a step in a Shuntyard plan. Shuntyard adds tests before going live, budgets, a queue, recovery and approvals.
+**Does it replace Agent Squad?** No. [Agent Squad](https://github.com/2FastLabs/agent-squad), the open-source framework that started at AWS Labs, gives you agents and a way to route between them. One of its agents, or a whole team, can be a step in a Shuntyard plan. Shuntyard adds tests before going live, budgets, a queue, recovery and approvals.
 
-**Can a budget be passed?** Before each call the highest likely cost is set aside. If there is no room, the call isn't made, and you get what was finished so far. An Agent Squad agent makes its own calls, so there a fixed amount is set aside for the whole step.
+**Can a budget be passed?** Before each call the highest likely cost is set aside. If there is no room, the call isn't made, and you get what was finished so far. An Agent Squad agent that makes its own calls gets a fixed amount for the whole step. In a team built for Shuntyard, every call is checked by itself.
 
-**Which models work?** Any with an OpenAI-style chat API, on your own machine or from a provider, and Amazon Bedrock with the limit named above. If a model is down, it is tried again, then the fallback model is used.
+**Which models work?** OpenAI, Azure OpenAI, Gemini, Vertex AI, Claude, Amazon Bedrock, and any server with an OpenAI-style chat API. If a model is down, it is tried again, then the fallback model is used.
+
+**Is the new part in the demo?** The demo shows the desk. It also answers over MCP and A2A at `/mcp` and `/a2a` with the token `demo-dana`, so you can point your own client at it. It has no provider keys.
 
 ## Status
 
-**Works today:** the figures desk with follow-ups and charts, routing, plans with parallel steps, the ledger and budgets, agent tests and versions, approvals, recovery, saved answers, company login, the gateway, traces, dashboard and alerts, trials of new versions, signed releases, the API and the screen, on PostgreSQL or SQLite.
+**Works today:** the figures desk with follow-ups and charts, routing, plans with parallel steps, the ledger and budgets, agent tests and versions, approvals, recovery, saved answers, company login, the gateway, traces, dashboard and alerts, trials of new versions, signed releases, seven kinds of model provider, area rules, MCP and A2A in both directions, Agent Squad teams, the API and the screen, on PostgreSQL or SQLite.
 
 **Not there yet:**
 
 - Follow-ups in very loose language are the weakest part, as the results show.
 - The word reader is made for English.
-- Bedrock and the company login are tested against stand-ins, not live accounts.
-- The cloud recipes are checked, but not yet run in a live account.
+- The model providers in the cloud and the company login are tested against stand-ins, not live accounts.
+- The cloud recipes are checked, but not yet run in a live account. The one for Azure has no gateway and no alarms yet.
+- MCP and A2A send whole answers, not a stream. n8n itself has not been connected yet.
 - Monitoring and the release steps have run on one machine, not with real users.
 - No outside person has attacked it.
 - Nothing deletes old runs yet.

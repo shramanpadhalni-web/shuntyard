@@ -20,6 +20,19 @@ A language model can be talked into things. So nothing here depends on a model t
 | sends an agent file of 1 KB that unfolds into gigabytes | refused |
 | changes, repeats or redirects a signed request | refused |
 
+## Tools and agents of others
+
+| The other side | What holds |
+|---|---|
+| says that its tool changes nothing | only your config counts, so the tool waits for a person |
+| changes a tool after you looked at it | a pinned tool is left out |
+| puts instructions into its answer | it is marked as data, and can't start a change without a person |
+| sends an answer that never ends | reading stops at 1 MB or when the time is up |
+| sends us to another address | not followed, so your key doesn't go there |
+| wants to know who asked | it is never told |
+| is a web page that uses your sign-in | refused, unless you listed the page |
+| asks for somebody else's task | "no such task" |
+
 ## What the attacks found
 
 Writing them was worth it. These were real, and are fixed in this version:

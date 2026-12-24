@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Shuntyard in an agentic mesh",
+    "output": "docs/interactive/mesh.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "Your app",
+      "sublabel": "signed-in person",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "client",
+      "type": "external",
+      "label": "MCP client",
+      "sublabel": "assistant, n8n",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "external",
+      "label": "Other agents",
+      "sublabel": "A2A 1.0",
+      "pos": [
+        40,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "backend",
+      "label": "API",
+      "sublabel": "/api/ask",
+      "pos": [
+        330,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "d2",
+      "type": "backend",
+      "label": "MCP server",
+      "sublabel": "ask, result",
+      "pos": [
+        330,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "d3",
+      "type": "backend",
+      "label": "A2A server",
+      "sublabel": "card, tasks",
+      "pos": [
+        330,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "database",
+      "label": "One queue",
+      "sublabel": "same rights",
+      "pos": [
+        620,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a1",
+      "type": "backend",
+      "label": "Own agents",
+      "sublabel": "figures, guide",
+      "pos": [
+        910,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "backend",
+      "label": "Agent Squad",
+      "sublabel": "three writers",
+      "pos": [
+        910,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "backend",
+      "label": "Peer agent",
+      "sublabel": "lives elsewhere",
+      "pos": [
+        910,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "label": "The checks",
+      "sublabel": "budget, rights",
+      "pos": [
+        1200,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "m",
+      "type": "external",
+      "label": "Models",
+      "sublabel": "7 kinds",
+      "pos": [
+        1490,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "t",
+      "type": "external",
+      "label": "Tools",
+      "sublabel": "own, or MCP",
+      "pos": [
+        1490,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "o",
+      "type": "external",
+      "label": "Agents",
+      "sublabel": "A2A 1.0",
+      "pos": [
+        1490,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Shuntyard",
+      "wraps": [
+        "d1",
+        "d2",
+        "d3",
+        "queue",
+        "a1",
+        "a2",
+        "a3",
+        "guard"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "from": "app",
+      "to": "d1",
+      "variant": "emphasis"
+    },
+    {
+      "from": "client",
+      "to": "d2",
+      "variant": "emphasis"
+    },
+    {
+      "from": "agent",
+      "to": "d3",
+      "variant": "emphasis"
+    },
+    {
+      "from": "d1",
+      "to": "queue",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "d2",
+      "to": "queue"
+    },
+    {
+      "from": "d3",
+      "to": "queue",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "queue",
+      "to": "a1",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "from": "queue",
+      "to": "a2"
+    },
+    {
+      "from": "queue",
+      "to": "a3",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "from": "a1",
+      "to": "guard",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "security"
+    },
+    {
+      "from": "a2",
+      "to": "guard",
+      "variant": "security"
+    },
+    {
+      "from": "a3",
+      "to": "guard",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "security"
+    },
+    {
+      "from": "guard",
+      "to": "m",
+      "fromSide": "top",
+      "toSide": "left",
+      "variant": "emphasis"
+    },
+    {
+      "from": "guard",
+      "to": "t",
+      "variant": "emphasis"
+    },
+    {
+      "from": "guard",
+      "to": "o",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "One way in",
+      "items": [
+        "Three protocols, one sign-in",
+        "The same limits for each of them",
+        "Changes still wait for a person"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "One way out",
+      "items": [
+        "Money is set aside before a call",
+        "Each call is in one trace",
+        "Text stays in its area"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Little trust",
+      "items": [
+        "Only tools and agents you name",
+        "A changed tool can be shut out",
+        "They never learn who asked"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One model call on Amazon Bedrock",
+    "output": "docs/interactive/cris.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "call",
+      "type": "frontend",
+      "label": "A model call",
+      "sublabel": "from any agent",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "area",
+      "type": "security",
+      "label": "Area allowed?",
+      "sublabel": "tenant's rule",
+      "pos": [
+        330,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "room",
+      "type": "security",
+      "label": "Room left?",
+      "sublabel": "tokens a minute",
+      "pos": [
+        620,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "no",
+      "type": "external",
+      "label": "Not sent",
+      "sublabel": "or next model",
+      "pos": [
+        330,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "wait",
+      "type": "external",
+      "label": "Wait",
+      "sublabel": "next minute",
+      "pos": [
+        620,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "one",
+      "type": "cloud",
+      "label": "First region",
+      "sublabel": "calls the profile",
+      "pos": [
+        910,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "two",
+      "type": "cloud",
+      "label": "Second region",
+      "sublabel": "own limit",
+      "pos": [
+        910,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a",
+      "type": "backend",
+      "label": "Region A",
+      "sublabel": "same area",
+      "pos": [
+        1200,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "label": "Region B",
+      "sublabel": "same area",
+      "pos": [
+        1200,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "other",
+      "type": "external",
+      "label": "Other provider",
+      "sublabel": "if all rest",
+      "pos": [
+        910,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Amazon Bedrock",
+      "wraps": [
+        "one",
+        "two",
+        "a",
+        "b"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "from": "call",
+      "to": "area",
+      "variant": "emphasis"
+    },
+    {
+      "from": "area",
+      "to": "room",
+      "label": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "from": "area",
+      "to": "no",
+      "label": "no",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "security"
+    },
+    {
+      "from": "room",
+      "to": "wait",
+      "label": "no",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "room",
+      "to": "one",
+      "label": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "from": "one",
+      "to": "two",
+      "label": "full",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "two",
+      "to": "other",
+      "label": "full",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "one",
+      "to": "a",
+      "variant": "emphasis"
+    },
+    {
+      "from": "two",
+      "to": "b",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Two decisions",
+      "items": [
+        "Bedrock picks who computes",
+        "Shuntyard picks where to knock",
+        "The region asked is in the trace"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Full is not broken",
+      "items": [
+        "The next region at once",
+        "After 5 failures it rests 20 s",
+        "Unused limit is given back"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Never repeated blindly",
+      "items": [
+        "A cut line is not sent again",
+        "It is counted as paid",
+        "Then the next model is asked"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "id": "hosts",
       "type": "frontend",
       "label": "Your users",
-      "sublabel": "app or browser",
+      "sublabel": "company login",
       "pos": [
         40,
         100
@@ -24,10 +24,24 @@
       ]
     },
     {
+      "id": "others",
+      "type": "external",
+      "label": "Other systems",
+      "sublabel": "signed calls",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
       "id": "entry",
       "type": "cloud",
-      "label": "HTTPS URL",
-      "sublabel": "Google sign-in",
+      "label": "Google sign-in",
+      "sublabel": "who may call",
       "pos": [
         330,
         100
@@ -52,10 +66,24 @@
       ]
     },
     {
+      "id": "gateway",
+      "type": "security",
+      "label": "Gateway",
+      "sublabel": "1 to 10 instances",
+      "pos": [
+        620,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
       "id": "db",
       "type": "database",
       "label": "Cloud SQL",
-      "sublabel": "private address",
+      "sublabel": "two zones",
       "pos": [
         910,
         100
@@ -69,10 +97,10 @@
       "id": "secrets",
       "type": "security",
       "label": "Secret Manager",
-      "sublabel": "read per account",
+      "sublabel": "read per part",
       "pos": [
         330,
-        380
+        480
       ],
       "size": [
         150,
@@ -83,10 +111,10 @@
       "id": "worker",
       "type": "backend",
       "label": "Workers",
-      "sublabel": "the size you set",
+      "sublabel": "pool of 2 to 50",
       "pos": [
         620,
-        380
+        480
       ],
       "size": [
         150,
@@ -95,12 +123,26 @@
     },
     {
       "id": "models",
-      "type": "external",
-      "label": "Model provider",
-      "sublabel": "here or outside",
+      "type": "cloud",
+      "label": "Vertex AI",
+      "sublabel": "Gemini",
       "pos": [
         1200,
-        380
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "runs",
+      "type": "external",
+      "label": "Regions",
+      "sublabel": "that you name",
+      "pos": [
+        1490,
+        480
       ],
       "size": [
         150,
@@ -111,22 +153,25 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "Google Cloud project, one region",
+      "label": "Google Cloud project",
       "wraps": [
         "entry",
         "api",
+        "gateway",
         "worker",
         "db",
-        "secrets"
+        "secrets",
+        "models"
       ],
       "pad": 40
     },
     {
       "kind": "security-group",
-      "label": "Internal traffic only",
+      "label": "Cloud Run, no public entry",
       "wraps": [
         "entry",
         "api",
+        "gateway",
         "worker",
         "db"
       ],
@@ -141,9 +186,22 @@
       "variant": "emphasis"
     },
     {
+      "from": "others",
+      "to": "gateway",
+      "label": "signed",
+      "variant": "security"
+    },
+    {
       "from": "entry",
       "to": "api",
       "variant": "emphasis"
+    },
+    {
+      "from": "gateway",
+      "to": "api",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "variant": "security"
     },
     {
       "from": "api",
@@ -155,39 +213,44 @@
       "from": "worker",
       "to": "db",
       "label": "claim, save",
-      "fromSide": "top",
+      "fromSide": "right",
       "toSide": "bottom"
     },
     {
       "from": "secrets",
       "to": "worker",
-      "label": "model key",
+      "label": "config",
       "variant": "security"
     },
     {
       "from": "worker",
       "to": "models",
-      "label": "model calls",
+      "label": "own role, no key",
+      "variant": "emphasis"
+    },
+    {
+      "from": "models",
+      "to": "runs",
       "variant": "emphasis"
     }
   ],
   "cards": [
     {
       "dot": "cyan",
-      "title": "Around it",
+      "title": "Rights",
       "items": [
-        "Artifact Registry holds the image",
-        "Cloud Logging gets the logs",
-        "A service account for each part"
+        "Only workers may call Vertex AI",
+        "Each part has its own account",
+        "Each account reads its own secrets"
       ]
     },
     {
       "dot": "emerald",
-      "title": "Scaling",
+      "title": "By itself",
       "items": [
-        "The API scales by itself",
-        "The worker pool has the size you set",
-        "/api/load tells you when to change it"
+        "A job looks at the queue every minute",
+        "Up at once, down slowly",
+        "An alarm if that job fails"
       ]
     },
     {
@@ -196,7 +259,7 @@
       "items": [
         "Checked with terraform validate and test",
         "Not deployed to a live account yet",
-        "Only workers can read the model key"
+        "The same digest as in your pipeline"
       ]
     }
   ]

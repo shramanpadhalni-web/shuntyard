@@ -12,6 +12,8 @@ There are four parts. The **API** takes questions and shows what is happening. T
 
 **Other systems** go through the gateway. Each one has its own secret and signs the method, the path, the time, a number that is used once, and the body. So nobody can change a request or send it again. Each system has a list of what it may call, a limit per minute, and fixed rights. The gateway then gives the API a pass that is valid for one minute. It sends live events on as they come.
 
+**Two open protocols** end at the same place. An MCP client can use `ask` and `result`, and another agent can send a task over A2A. Both are only another way to put a question into the queue, with the same sign-in and rights. [The mesh](mesh.md)
+
 ## The queue
 
 A question becomes a row in the database, and a free worker claims it. Two rules decide which one is next:
@@ -56,7 +58,7 @@ The model doesn't write SQL. A question becomes a small form, and code does the 
 
 ## Prompts and the provider's cache
 
-What is the same for every question comes first: tools, then instructions. The date, the facts and the question come last. Providers can keep the first part ready, for five minutes or for an hour, at different prices. Every five minutes Shuntyard counts in the ledger how often that part was used in the last hour, and picks the cheapest: no cache, five minutes or an hour. A part that is too short for the provider is never marked.
+What is the same for every question comes first: tools, then instructions. The date, the facts and the question come last. Providers can keep the first part ready, for five minutes or for an hour, at different prices. Every five minutes Shuntyard counts in the ledger how often that part was used in the last hour, and picks the cheapest: no cache, five minutes or an hour. A part that is too short for the provider is never marked. [Providers, prompts and regions](models.md)
 
 ## New agents
 
@@ -74,8 +76,9 @@ Both are made from the saved record, not beside it. [What you see, and what is l
 
 ## What was tested
 
-- 246 tests, many of them on SQLite and on PostgreSQL: figures against hand-written SQL, follow-ups, rights, budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, false and repeated signatures
+- 350 tests, many of them on SQLite and on PostgreSQL: figures against hand-written SQL, follow-ups, rights, budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, false and repeated signatures
 - The containers from end to end: a follow-up answered by another worker, a worker killed while 60 questions were running, a repeated and a forged request at the gateway
 - Killing two of four workers in the middle of 640 questions
 - [272 new questions](evaluation.md) against the same model writing SQL
+- The official MCP and A2A SDKs against Shuntyard, and the official MCP server against its client
 - [Attacks](security.md) with a model that does what the attacker wants
