@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "What you see is what was saved",
+    "output": "docs/interactive/watching.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "events",
+      "type": "database",
+      "label": "Steps, events",
+      "sublabel": "who did what",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "database",
+      "label": "Ledger",
+      "sublabel": "calls and prices",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "said",
+      "type": "frontend",
+      "label": "People",
+      "sublabel": "right or wrong",
+      "pos": [
+        40,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "spans",
+      "type": "backend",
+      "label": "One timeline",
+      "sublabel": "gateway to SQL",
+      "pos": [
+        330,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "fold",
+      "type": "backend",
+      "label": "Counted once",
+      "sublabel": "one transaction",
+      "pos": [
+        330,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "trial",
+      "type": "backend",
+      "label": "Trials",
+      "sublabel": "per version",
+      "pos": [
+        330,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "tempo",
+      "type": "external",
+      "label": "Traces",
+      "sublabel": "OpenTelemetry",
+      "pos": [
+        620,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "prom",
+      "type": "external",
+      "label": "Numbers",
+      "sublabel": "Prometheus",
+      "pos": [
+        620,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "back",
+      "type": "security",
+      "label": "Back or live",
+      "sublabel": "by the evidence",
+      "pos": [
+        620,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "board",
+      "type": "frontend",
+      "label": "Dashboard",
+      "sublabel": "quality and cost",
+      "pos": [
+        910,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "alert",
+      "type": "security",
+      "label": "7 alerts",
+      "sublabel": "what to do first",
+      "pos": [
+        910,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "One request, as saved",
+      "wraps": [
+        "events",
+        "ledger",
+        "said"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "from": "events",
+      "to": "spans",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ledger",
+      "to": "fold",
+      "variant": "emphasis"
+    },
+    {
+      "from": "said",
+      "to": "trial"
+    },
+    {
+      "from": "fold",
+      "to": "trial",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "spans",
+      "to": "tempo",
+      "variant": "emphasis"
+    },
+    {
+      "from": "fold",
+      "to": "prom",
+      "variant": "emphasis"
+    },
+    {
+      "from": "trial",
+      "to": "back",
+      "variant": "security"
+    },
+    {
+      "from": "tempo",
+      "to": "board",
+      "variant": "emphasis"
+    },
+    {
+      "from": "prom",
+      "to": "alert",
+      "variant": "security"
+    },
+    {
+      "from": "prom",
+      "to": "board",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "No second truth",
+      "items": [
+        "Made from the saved record",
+        "A crash loses no numbers",
+        "Each request is counted once"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Any product",
+      "items": [
+        "Traces go out as OpenTelemetry",
+        "Numbers in Prometheus format",
+        "If the monitoring is down, work goes on"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Nothing private",
+      "items": [
+        "No question, no answer, no argument",
+        "Names of agents, tools and models only",
+        "The numbers need their own token"
+      ]
+    }
+  ]
+}

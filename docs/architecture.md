@@ -66,9 +66,16 @@ Interactive version: [docs/interactive/new-agent.html](https://shramanpadhalni-w
 
 A new agent is checked against the tests of every other agent. If it would take one of their questions, it is refused. Its own tests then run through the same queue and workers as real questions, with a budget of their own. Tools that change something only pretend to. The worker that finishes the last test decides.
 
+A new version of an agent that is already in use then needs a second person and a trial with 10% of the conversations. [How that is decided](releases.md)
+
+## Traces and numbers
+
+Both are made from the saved record, not beside it. [What you see, and what is left out](observability.md)
+
 ## What was tested
 
-- 189 tests, most of them on SQLite and on PostgreSQL: figures against hand-written SQL, follow-ups, rights, budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, false and repeated signatures
+- 246 tests, many of them on SQLite and on PostgreSQL: figures against hand-written SQL, follow-ups, rights, budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, false and repeated signatures
 - The containers from end to end: a follow-up answered by another worker, a worker killed while 60 questions were running, a repeated and a forged request at the gateway
 - Killing two of four workers in the middle of 640 questions
-- [69 new questions](../README.md#results) against the same model writing SQL
+- [272 new questions](evaluation.md) against the same model writing SQL
+- [Attacks](security.md) with a model that does what the attacker wants

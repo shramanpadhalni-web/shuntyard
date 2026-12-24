@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "A new version of an agent, and the way back",
+    "output": "docs/interactive/promotion.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "To everybody"
+    },
+    {
+      "id": "terminal",
+      "label": "Not in use"
+    }
+  ],
+  "states": [
+    {
+      "id": "tests",
+      "type": "start",
+      "label": "Its own tests",
+      "sublabel": "all must be right",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "ready",
+      "type": "waiting",
+      "label": "Ready",
+      "sublabel": "second person",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "trial",
+      "type": "waiting",
+      "label": "Trial",
+      "sublabel": "10% of the talks",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "live",
+      "type": "success",
+      "label": "Live",
+      "sublabel": "for everybody",
+      "lane": "main",
+      "col": 4,
+      "step": "04"
+    },
+    {
+      "id": "no",
+      "type": "failure",
+      "label": "Refused",
+      "sublabel": "with the reason",
+      "lane": "terminal",
+      "col": 0
+    },
+    {
+      "id": "back",
+      "type": "failure",
+      "label": "Sent back",
+      "sublabel": "by itself",
+      "lane": "terminal",
+      "col": 2
+    }
+  ],
+  "transitions": [
+    {
+      "from": "tests",
+      "to": "ready",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ready",
+      "to": "trial",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "from": "trial",
+      "to": "live",
+      "label": "it is fine",
+      "variant": "emphasis"
+    },
+    {
+      "from": "tests",
+      "to": "no",
+      "label": "one wrong",
+      "variant": "security"
+    },
+    {
+      "from": "trial",
+      "to": "back",
+      "label": "it is worse",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Proof first",
+      "items": [
+        "It answers its own test questions",
+        "It takes no question from others",
+        "The author cannot approve it"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "A small share",
+      "items": [
+        "A conversation keeps its version",
+        "It gets no saved answers",
+        "The old version stays the measure"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "A fair stop",
+      "items": [
+        "Looked at after every answer",
+        "Evidence of 20 decides",
+        "A fine version is rarely sent back"
+      ]
+    }
+  ]
+}

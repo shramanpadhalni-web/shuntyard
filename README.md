@@ -4,9 +4,9 @@
 
 [![A question, a follow-up and a chart, without a model](docs/media/demo.gif)](docs/media/demo.mp4)
 
-**[Watch the walkthrough, under 5 minutes](docs/media/demo.mp4)** · [Try the demo](#try-it) · [From a question to a number](docs/figures.md) · [Architecture](docs/architecture.md) · [One question, call by call](docs/worked-example.md) · [AWS, Azure and Google Cloud](docs/cloud.md)
+**[Watch the walkthrough, 6 minutes with chapters](docs/media/demo.mp4)** · [Try the demo](#try-it) · [From a question to a number](docs/figures.md) · [Architecture](docs/architecture.md) · [Watching it](docs/observability.md) · [Releases](docs/releases.md) · [Security](docs/security.md) · [How it was measured](docs/evaluation.md) · [One question, call by call](docs/worked-example.md) · [AWS, Azure and Google Cloud](docs/cloud.md)
 
-**On this page:** [The problem](#the-problem) · [What it does](#what-shuntyard-does) · [Example](#a-short-talk) · [How a number is made](#how-a-number-is-made) · [Two agents](#one-question-two-agents) · [Adding an agent](#adding-an-agent) · [Who may see what](#who-may-see-what) · [Saving tokens](#saving-tokens) · [Scaling](#scaling) · [Results](#results) · [Try it](#try-it) · [Questions](#questions) · [Status](#status)
+**On this page:** [The problem](#the-problem) · [What it does](#what-shuntyard-does) · [Example](#a-short-talk) · [How a number is made](#how-a-number-is-made) · [Two agents](#one-question-two-agents) · [Adding an agent](#adding-an-agent) · [Who may see what](#who-may-see-what) · [Saving tokens](#saving-tokens) · [Scaling](#scaling) · [Watching it](#watching-it) · [When a new version is worse](#when-a-new-version-is-worse) · [Under attack](#under-attack) · [Results](#results) · [Try it](#try-it) · [Questions](#questions) · [Status](#status)
 
 ## The problem
 
@@ -29,6 +29,8 @@ In a railway yard, a shunter puts every wagon on the right track. Shuntyard does
 | Add an agent | edit the router, restart, hope | send one file. It is tested, then goes live |
 | Cost | read it on the bill | every model call is in a ledger, and money is set aside before the call |
 | A server dies | start again | another worker continues from the last saved step |
+| A new version is worse | users tell you | it gets 10% of the conversations, and goes back by itself |
+| Something is slow or wrong | read logs | open the timeline of that one answer |
 
 ## A short talk
 
@@ -93,7 +95,7 @@ tests:                          # judge the agent
 
 Interactive version: [docs/interactive/new-agent.html](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/new-agent.html)
 
-First it is compared with every other agent. If it would take their questions, it is refused, and you see which ones. Then it has to answer its own tests. Only then does it get real questions. Nothing is restarted, and questions that are already running keep the version they started with.
+First it is compared with every other agent. If it would take their questions, it is refused, and you see which ones. Then it has to answer its own tests. Only then does it get real questions. A new version of an agent that is already in use has a [longer way](#when-a-new-version-is-worse). Nothing is restarted, and questions that are already running keep the version they started with.
 
 ## Who may see what
 
@@ -104,7 +106,7 @@ First it is compared with every other agent. If it would take their questions, i
 
 ## Saving tokens
 
-1. **The best call is no call.** In the test below, 28 of 69 questions needed no model at all.
+1. **The best call is no call.** In the test below, 146 of 272 questions needed no model at all.
 2. **Agents get only the history they need.** A question that makes sense alone gets none.
 3. **Safe answers are used again,** until the data or the agent changes.
 4. **Small model first.** The large one is tried once, when the small one gets stuck.
@@ -136,20 +138,50 @@ The API, the gateway and the workers keep nothing to themselves. The queue, ever
 
 Then I killed two of four workers in the middle of 640 questions. **All 640 were finished, and each was answered once.** The 38 model calls that were cut off are in the ledger too, because a provider may still charge for them. This test used a stand-in model that takes one second per answer, so it measures Shuntyard and not a graphics card. It ran on one laptop.
 
+## Watching it
+
+Under every answer you see where the time went: the wait, the plan, each agent, each model call and the query. The same timeline goes out as an OpenTelemetry trace, without the question or the answer in it.
+
+![The dashboard while a new version is on trial](docs/media/dashboard.png)
+
+Everything is counted from the record that also makes a crash harmless. So a dead server loses no numbers, and nothing is counted twice. Seven alerts say what to do first, and they are tested like code. [More](docs/observability.md)
+
+## When a new version is worse
+
+Someone wants a faster guide and gives it a limit of 1.2 seconds. It passes all its tests. In daily use, it cuts off every long answer.
+
+![A new version is approved, goes on trial, and is sent back](docs/media/trial.gif)
+
+![Two ways into production, and the way back](docs/diagrams/promotion.svg)
+
+Interactive version, for an agent: [docs/interactive/promotion.html](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/promotion.html)
+
+A second person has to approve it, and then it gets 10% of the conversations. In one run, 5 of its first 15 answers were bad, and **it went back by itself**. The timeline shows the call that was cut off.
+
+The evidence is looked at after every answer. With an ordinary test, that would send a version that is just good enough back in 21 of 100 trials. The method used here did it in 2. [The maths, and how a release gets to production](docs/releases.md)
+
+## Under attack
+
+In the tests, the model belongs to the attacker and does whatever it is told. 80 checks run on every release. They found five real faults, which are fixed now.
+
+One thing gets through: a sentence planted in your own documents can change the wording of an answer. A small model followed it in 12 of 40 cases. It could not show other people's figures or change anything. [What was tried, what was found, what is open](docs/security.md)
+
 ## Results
 
-69 new questions, 45 of them follow-ups. A separate AI agent wrote them, with the SQL to check each one, and could not see the code of the desk. I ran them once. Both sides used the same small model, Qwen3.5 4B, on a laptop.
+100 new conversations with 272 questions. Two AI agents wrote them, with the SQL to check each one, and could not see the code. The set was sealed until the test, and I ran it once. All sides used the same small model, Qwen3.5 4B.
 
-| | Model writes the SQL | Shuntyard |
-|---|---|---|
-| Right, of 63 that can be answered | 16 | **42** |
-| Said no, of 6 that can't be answered | 4 | **5** |
-| Wrong without a warning, of all 69 | 34 | **18** |
-| Answered without a model | 0 | **28** |
-| Half of the answers came within | **1.3 s** | 1.8 s |
-| 95% came within | **5.7 s** | 29.5 s |
+| | Model writes the SQL | Shuntyard v0.2 | Shuntyard now |
+|---|---|---|---|
+| Right, of 246 that can be answered | 90 (37%) | 162 (66%) | **185 (75%)** |
+| Wrong without a warning, of all 272 | 144 | 85 | **32** |
+| Answered without a model | 0 | 111 | **146** |
+| Model calls | 335 | **331** | 694 |
 
-**How to read this.** It is much better than the same model writing SQL, and it is not good enough to trust blindly. 18 answers were wrong and didn't say so, 16 of them in follow-ups. That is why every answer shows its period, its filters and its SQL. The slow answers are the ones where the small model had to try three times. A stronger model would do better on both sides, and I haven't measured by how much. I fixed several causes after this test. I don't give a new score, because those questions are no longer new.
+![Share of questions answered right](docs/media/evaluation.svg)
+
+**How to read this.** The gain over v0.2 is 9 points (95% interval 2 to 17). When the model is unsure, the answer now comes with a warning and the other way to read the question. That costs about twice the model calls. And 32 answers were still wrong without a word, so every answer shows its period, its filters and its SQL.
+
+My first attempt scored 99% on practice questions and 75% on new ones. [That story, the maths and the limits](docs/evaluation.md)
 
 ## Try it
 
@@ -169,6 +201,7 @@ Your browser opens the desk. Some things to try:
 - Switch to Maya and ask the same again.
 - Ask for a renewal call list, and approve it as Omar.
 - Go to **Agents** and add `complaints` and `numbers`. One gets in, and one doesn't.
+- There, also send a normal day of questions, add `guide_faster`, approve it, and send another day. Watch it go back.
 
 There is no model inside the demo. Questions that the word reader understands work freely. Where a model is needed, replies recorded from a real one are played back, so there only the suggested questions work. The rest is really running: SQL, rights, ledger, approvals and the agent tests. The factory help desk from version 0.1 is still there: `.\shuntyard-demo.exe demo --pack factory`. The build is not code-signed, so Windows may ask you to confirm it.
 
@@ -201,7 +234,7 @@ The recipes start the API and the workers. The gateway is not in them yet.
 
 ## Status
 
-**Works today:** the figures desk with follow-ups and charts, routing, plans with parallel steps, the ledger and budgets, agent tests and versions, approvals, recovery, saved answers, company login, the gateway, the API and the screen, on PostgreSQL or SQLite.
+**Works today:** the figures desk with follow-ups and charts, routing, plans with parallel steps, the ledger and budgets, agent tests and versions, approvals, recovery, saved answers, company login, the gateway, traces, dashboard and alerts, trials of new versions, signed releases, the API and the screen, on PostgreSQL or SQLite.
 
 **Not there yet:**
 
@@ -209,6 +242,8 @@ The recipes start the API and the workers. The gateway is not in them yet.
 - The word reader is made for English.
 - Bedrock and the company login are tested against stand-ins, not live accounts.
 - The cloud recipes are checked, but not yet run in a live account.
+- Monitoring and the release steps have run on one machine, not with real users.
+- No outside person has attacked it.
 - Nothing deletes old runs yet.
 
 ## Source

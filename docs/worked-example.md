@@ -46,9 +46,9 @@ The model turns that into an answer. The page under the answer is put there by c
 | | |
 |---|---|
 | Model calls | 3: one to route, two for the guide |
-| Tokens read | 1,432, of which the model server had 1,247 ready from before |
+| Tokens read | 1,432, of which the model server had 1,072 ready from before |
 | Tokens written | 179 |
-| Cost at the demo's example prices | $0.000103 |
+| Cost at the demo's example prices | $0.000118 |
 
 ## 5. The follow-up
 
