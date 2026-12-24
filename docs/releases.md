@@ -49,13 +49,13 @@ If the version is allowed, $E_n$ is expected to be at most 1 at every moment. Vi
 | 20%, twice as bad | 100% | 98.4% | 77 answers |
 | 30%, broken | 100% | 100% | 19 answers |
 
-The price is in the fourth row: something only a little worse is rarely caught in a trial. After 500 answers without a decision, a person is asked.
+The price is in the third row: something only a little worse is rarely caught in a trial. After 500 answers without a decision, a person is asked.
 
 **What it assumes:** that answers fail independently of each other. If the same person asks the same failing question ten times, that counts as ten. And it only sees answers that fail or that people report. A wrong answer nobody notices is found by the [question score](evaluation.md), not here.
 
 ## A release of the program
 
-One command, the same on a laptop and in CI. This is a real run:
+One command, the same on a laptop and in CI. This is a real run on a laptop. On a GitHub runner, everything up to "ready" takes about 3 minutes:
 
 | Step | Time | Result |
 |---|---|---|
@@ -89,6 +89,7 @@ The gate also stopped me. The first image had 53 serious known holes from its ba
 
 ## Not there yet
 
+- In CI it stops at "ready". Approval and production have only run on a laptop.
 - Staging and production are two separate setups on one machine. The same steps have not run against a cloud account yet.
 - Production is replaced in one go. Only agents get a small share first.
 - Going back changes the program, not the data. Every change to the tables so far only adds, so the version before can still read them.
