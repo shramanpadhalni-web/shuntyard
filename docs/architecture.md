@@ -4,7 +4,13 @@
 
 Interactive version: [docs/interactive/architecture.html](https://shramanpadhalni-web.github.io/shuntyard/docs/interactive/architecture.html)
 
-There are three parts. The **API** takes questions and shows what is happening. **Workers** do the work. **PostgreSQL** keeps everything that must survive. The API and the workers are the same container image, started with a different word.
+There are four parts. The **API** takes questions and shows what is happening. The **gateway** lets other systems in. **Workers** do the work. **PostgreSQL** keeps everything that must survive. The first three are the same container image, started with a different word.
+
+## The two doors
+
+**People** sign in with the company login (OIDC). The API checks the signature, the issuer, the audience and the time of each token. Person, office and role come from there and from nowhere else.
+
+**Other systems** go through the gateway. Each one has its own secret and signs the method, the path, the time, a number that is used once, and the body. So nobody can change a request or send it again. Each system has a list of what it may call, a limit per minute, and fixed rights. The gateway then gives the API a pass that is valid for one minute. It sends live events on as they come.
 
 ## The queue
 
@@ -44,9 +50,13 @@ A model can only name a tool and its arguments. The worker then checks:
 
 The user and plant come from the sign-in and go straight to the tool. If an argument makes no sense, the tool says so and the model can correct it. An empty result would look like an answer. I learned that one the hard way: during testing a wrong date format dropped a whole month from a total.
 
-## Questions about data
+## Questions about figures
 
-The model doesn't write SQL. It picks a measure, such as downtime hours, and a grouping, such as month, from a short list. Code builds the query and always adds the user's plant. Fixed rules then pick the chart: months give a line, everything else gives bars. The chart goes straight to the screen.
+The model doesn't write SQL. A question becomes a small form, and code does the rest: the checks, the SQL, the rights, the sentence and the chart. The last form of a conversation is stored, and a follow-up changes it. [How that works](figures.md)
+
+## Prompts and the provider's cache
+
+What is the same for every question comes first: tools, then instructions. The date, the facts and the question come last. Providers can keep the first part ready, for five minutes or for an hour, at different prices. Every five minutes Shuntyard counts in the ledger how often that part was used in the last hour, and picks the cheapest: no cache, five minutes or an hour. A part that is too short for the provider is never marked.
 
 ## New agents
 
@@ -58,6 +68,7 @@ A new agent is checked against the tests of every other agent. If it would take 
 
 ## What was tested
 
-- 69 tests, on SQLite and on PostgreSQL: budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, one user trying to read another's questions
-- The containers from end to end, with a worker killed while 60 questions were running
+- 189 tests, most of them on SQLite and on PostgreSQL: figures against hand-written SQL, follow-ups, rights, budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, false and repeated signatures
+- The containers from end to end: a follow-up answered by another worker, a worker killed while 60 questions were running, a repeated and a forged request at the gateway
 - Killing two of four workers in the middle of 640 questions
+- [69 new questions](../README.md#results) against the same model writing SQL

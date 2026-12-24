@@ -2,14 +2,14 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "One question, call by call",
+    "title": "One question and its follow-up",
     "output": "docs/interactive/call-flow.html",
     "locale": "en",
     "visual_preset": "editorial",
     "quality_profile": "showcase",
     "viewBox": [
       1080,
-      620
+      638
     ],
     "column_fit": "spread"
   },
@@ -17,8 +17,8 @@
     {
       "id": "user",
       "type": "frontend",
-      "label": "Ana",
-      "sublabel": "plant north"
+      "label": "Dana",
+      "sublabel": "director"
     },
     {
       "id": "work",
@@ -35,7 +35,7 @@
     {
       "id": "tools",
       "type": "external",
-      "label": "Tools",
+      "label": "Figures, guide",
       "sublabel": "run by the worker"
     },
     {
@@ -53,13 +53,18 @@
     },
     {
       "from": 240,
-      "to": 374,
-      "label": "Two at once"
+      "to": 290,
+      "label": "Figures"
     },
     {
-      "from": 380,
-      "to": 458,
-      "label": "Then parts"
+      "from": 296,
+      "to": 402,
+      "label": "Guide"
+    },
+    {
+      "from": 464,
+      "to": 540,
+      "label": "Follow-up"
     }
   ],
   "messages": [
@@ -67,128 +72,127 @@
       "from": "user",
       "to": "db",
       "y": 170,
-      "label": "1 E-41: meaning, part, free times?",
+      "label": "1 highest loss ratio, and drivers under 25?",
       "variant": "emphasis"
     },
     {
-      "from": "db",
-      "to": "work",
+      "from": "work",
+      "to": "small",
       "y": 198,
-      "label": "2 claimed",
-      "variant": "return"
+      "label": "2 which agents, what order?",
+      "variant": "emphasis"
     },
     {
-      "from": "work",
-      "to": "small",
+      "from": "small",
+      "to": "work",
       "y": 226,
-      "label": "3 plan: two, then parts",
-      "variant": "emphasis"
+      "label": "figures, then guide",
+      "variant": "return"
     },
     {
       "from": "work",
-      "to": "small",
+      "to": "tools",
       "y": 254,
-      "label": "4 manuals: E-41?",
+      "label": "3 SQL written by code, no model",
       "variant": "emphasis"
     },
     {
-      "from": "work",
-      "to": "tools",
+      "from": "tools",
+      "to": "work",
       "y": 282,
-      "label": "search_manual: E-41, P-204",
-      "variant": "default"
-    },
-    {
-      "from": "tools",
-      "to": "work",
-      "y": 310,
-      "label": "replace seal kit SK-88",
-      "variant": "return"
-    },
-    {
-      "from": "work",
-      "to": "tools",
-      "y": 338,
-      "label": "4 planner: free_slots",
-      "variant": "default"
-    },
-    {
-      "from": "tools",
-      "to": "work",
-      "y": 366,
-      "label": "08:00, 10:00, 13:00, 15:00",
+      "label": "Marrowbay General, 59.4%",
       "variant": "return"
     },
     {
       "from": "work",
       "to": "small",
-      "y": 394,
-      "label": "5 parts: SK-88?",
+      "y": 310,
+      "label": "4 fact: Marrowbay",
       "variant": "emphasis"
+    },
+    {
+      "from": "small",
+      "to": "work",
+      "y": 338,
+      "label": "run search_guide",
+      "variant": "return"
     },
     {
       "from": "work",
       "to": "tools",
-      "y": 422,
-      "label": "find_part: SK-88",
-      "variant": "default"
+      "y": 366,
+      "label": "young drivers, Marrowbay",
+      "variant": "emphasis"
     },
     {
       "from": "tools",
       "to": "work",
-      "y": 450,
-      "label": "3 in stock",
+      "y": 394,
+      "label": "page 19: from the age of 18",
       "variant": "return"
     },
     {
       "from": "work",
       "to": "db",
-      "y": 478,
-      "label": "6 answer, 7 calls, 4,249 tokens",
+      "y": 422,
+      "label": "5 3 calls, 1,432 tokens",
       "variant": "emphasis"
     },
     {
       "from": "db",
       "to": "user",
-      "y": 506,
-      "label": "7 one answer",
+      "y": 450,
+      "label": "one answer from two agents",
       "variant": "return"
-    }
-  ],
-  "activations": [
+    },
     {
-      "participant": "work",
-      "from": 193,
-      "to": 483,
-      "type": "backend"
+      "from": "user",
+      "to": "db",
+      "y": 478,
+      "label": "6 The first one by month",
+      "variant": "emphasis"
+    },
+    {
+      "from": "db",
+      "to": "work",
+      "y": 506,
+      "label": "7 last question as a form",
+      "variant": "return"
+    },
+    {
+      "from": "work",
+      "to": "tools",
+      "y": 534,
+      "label": "8 by month, 0 model calls",
+      "variant": "emphasis"
     }
   ],
   "cards": [
     {
       "dot": "cyan",
-      "title": "Two start together",
+      "title": "The second agent waits",
       "items": [
-        "Manuals and planner need nothing",
-        "Parts needs the part number first",
-        "The plan says who waits for whom"
+        "It gets the carrier as a fact",
+        "No model has to remember it",
+        "Steps without a need start together"
       ]
     },
     {
       "dot": "emerald",
-      "title": "Counted",
+      "title": "Free where it can be",
       "items": [
-        "7 calls to the small model",
-        "3,264 of 3,815 input tokens reused",
-        "The cost is in the ledger"
+        "Figures were read without a model",
+        "The follow-up cost nothing",
+        "The rest is in the ledger"
       ]
     },
     {
       "dot": "rose",
-      "title": "Checked",
+      "title": "The model only asks",
       "items": [
-        "The model only asks for a tool",
-        "The worker checks rights and runs it",
-        "The plant comes from the login"
+        "The worker checks and runs the tool",
+        "The page comes from code",
+        "Each step is saved"
       ]
     }
   ]

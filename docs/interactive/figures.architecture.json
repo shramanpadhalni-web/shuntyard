@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "From a question to a number you can trust",
+    "output": "docs/interactive/figures.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "q",
+      "type": "frontend",
+      "label": "Question",
+      "sublabel": "What about Fenwick?",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "read",
+      "type": "backend",
+      "label": "Word reader",
+      "sublabel": "all words known?",
+      "pos": [
+        290,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "model",
+      "type": "external",
+      "label": "Small model",
+      "sublabel": "fills only gaps",
+      "pos": [
+        540,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "form",
+      "type": "backend",
+      "label": "One small form",
+      "sublabel": "what to measure",
+      "pos": [
+        820,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "last",
+      "type": "database",
+      "label": "Last question",
+      "sublabel": "kept as a form",
+      "pos": [
+        540,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "back",
+      "type": "frontend",
+      "label": "Question back",
+      "sublabel": "office or city?",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "check",
+      "type": "security",
+      "label": "Checks",
+      "sublabel": "exists, allowed?",
+      "pos": [
+        820,
+        290
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "sql",
+      "type": "backend",
+      "label": "SQL by code",
+      "sublabel": "rights included",
+      "pos": [
+        820,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "data",
+      "type": "database",
+      "label": "Your figures",
+      "sublabel": "read only",
+      "pos": [
+        540,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "show",
+      "type": "frontend",
+      "label": "Sentence, chart",
+      "sublabel": "by fixed rules",
+      "pos": [
+        290,
+        480
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [],
+  "connections": [
+    {
+      "from": "q",
+      "to": "read",
+      "variant": "emphasis"
+    },
+    {
+      "from": "read",
+      "to": "model",
+      "label": "gaps"
+    },
+    {
+      "from": "model",
+      "to": "form",
+      "label": "form",
+      "variant": "emphasis"
+    },
+    {
+      "from": "read",
+      "to": "back",
+      "label": "two meanings",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "from": "last",
+      "to": "form",
+      "label": "unchanged parts",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "from": "form",
+      "to": "check",
+      "fromSide": "right",
+      "toSide": "right",
+      "variant": "security"
+    },
+    {
+      "from": "check",
+      "to": "sql",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sql",
+      "to": "data",
+      "variant": "emphasis"
+    },
+    {
+      "from": "data",
+      "to": "show",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "No model for most",
+      "items": [
+        "If every word is known, code reads it",
+        "Follow-ups change only what was said",
+        "Names with two meanings are asked back"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "No invented numbers",
+      "items": [
+        "Code writes the SQL and the sentence",
+        "Joins never count a payment twice",
+        "Rates are divided after adding up"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "No borrowed rights",
+      "items": [
+        "Each part of the SQL has the person's rights",
+        "Saved answers are kept per rights",
+        "Not allowed is said out loud"
+      ]
+    }
+  ]
+}

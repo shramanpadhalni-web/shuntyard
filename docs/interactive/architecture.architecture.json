@@ -13,7 +13,21 @@
       "id": "user",
       "type": "frontend",
       "label": "Your app",
-      "sublabel": "signed-in user",
+      "sublabel": "signed-in person",
+      "pos": [
+        40,
+        220
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "other",
+      "type": "external",
+      "label": "Other systems",
+      "sublabel": "sign requests",
       "pos": [
         40,
         80
@@ -24,13 +38,27 @@
       ]
     },
     {
+      "id": "gateway",
+      "type": "security",
+      "label": "Gateway",
+      "sublabel": "one use, limits",
+      "pos": [
+        330,
+        80
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
       "id": "boss",
       "type": "frontend",
-      "label": "Supervisor",
+      "label": "Manager",
       "sublabel": "approves changes",
       "pos": [
         40,
-        270
+        410
       ],
       "size": [
         150,
@@ -44,7 +72,7 @@
       "sublabel": "small and large",
       "pos": [
         40,
-        500
+        640
       ],
       "size": [
         150,
@@ -58,7 +86,7 @@
       "sublabel": "databases, APIs",
       "pos": [
         40,
-        660
+        800
       ],
       "size": [
         150,
@@ -69,10 +97,10 @@
       "id": "door",
       "type": "security",
       "label": "Sign-in, limits",
-      "sublabel": "plant and role",
+      "sublabel": "office and role",
       "pos": [
         330,
-        80
+        220
       ],
       "size": [
         150,
@@ -86,7 +114,7 @@
       "sublabel": "what runs, cost",
       "pos": [
         560,
-        80
+        220
       ],
       "size": [
         150,
@@ -100,7 +128,7 @@
       "sublabel": "checks new files",
       "pos": [
         1020,
-        80
+        220
       ],
       "size": [
         150,
@@ -114,7 +142,7 @@
       "sublabel": "fair per tenant",
       "pos": [
         330,
-        270
+        410
       ],
       "size": [
         150,
@@ -125,10 +153,10 @@
       "id": "steps",
       "type": "database",
       "label": "Steps",
-      "sublabel": "saved as done",
+      "sublabel": "and last question",
       "pos": [
         560,
-        270
+        410
       ],
       "size": [
         150,
@@ -142,7 +170,7 @@
       "sublabel": "calls and budgets",
       "pos": [
         790,
-        270
+        410
       ],
       "size": [
         150,
@@ -156,7 +184,7 @@
       "sublabel": "files, versions",
       "pos": [
         1020,
-        270
+        410
       ],
       "size": [
         150,
@@ -170,7 +198,7 @@
       "sublabel": "rules, then model",
       "pos": [
         330,
-        500
+        640
       ],
       "size": [
         150,
@@ -184,7 +212,7 @@
       "sublabel": "what runs together",
       "pos": [
         560,
-        500
+        640
       ],
       "size": [
         150,
@@ -195,10 +223,10 @@
       "id": "run",
       "type": "backend",
       "label": "3 Agents",
-      "sublabel": "side by side",
+      "sublabel": "figures, guide",
       "pos": [
         790,
-        500
+        640
       ],
       "size": [
         150,
@@ -212,7 +240,7 @@
       "sublabel": "sets money aside",
       "pos": [
         330,
-        660
+        800
       ],
       "size": [
         150,
@@ -226,7 +254,7 @@
       "sublabel": "rights, approvals",
       "pos": [
         790,
-        660
+        800
       ],
       "size": [
         150,
@@ -237,8 +265,9 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "API (any number of copies)",
+      "label": "Front doors (any number of copies)",
       "wraps": [
+        "gateway",
         "door",
         "live",
         "gate"
@@ -275,6 +304,19 @@
       "to": "door",
       "label": "question",
       "variant": "emphasis"
+    },
+    {
+      "from": "other",
+      "to": "gateway",
+      "label": "signed",
+      "variant": "security"
+    },
+    {
+      "from": "gateway",
+      "to": "door",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "security"
     },
     {
       "from": "door",
