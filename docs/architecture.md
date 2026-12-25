@@ -76,7 +76,9 @@ Both are made from the saved record, not beside it. [What you see, and what is l
 
 ## What was tested
 
-- 350 tests, many of them on SQLite and on PostgreSQL: figures against hand-written SQL, follow-ups, rights, budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, false and repeated signatures
+[The levels, the load and what the tests found](testing.md)
+
+- 491 tests in three levels, many of them on SQLite and on PostgreSQL: figures against hand-written SQL, follow-ups, rights, budgets under 30 calls at once, crashes between steps, late writes from a dead worker, double approvals, false and repeated signatures
 - The containers from end to end: a follow-up answered by another worker, a worker killed while 60 questions were running, a repeated and a forged request at the gateway
 - Killing two of four workers in the middle of 640 questions
 - [272 new questions](evaluation.md) against the same model writing SQL
